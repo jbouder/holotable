@@ -107,7 +107,7 @@ RUN npm ci --omit=dev \
     node_modules/@duckdb/node-bindings-linux-x64 \
     node_modules/@duckdb/node-bindings-linux-arm64
 
-FROM timescale/timescaledb:2.31.0-pg16@sha256:322ae364eca3321cf2a48f1ef31213b87843413b3cf8feeebf54e999a26bb731 AS quickstart
+FROM timescale/timescaledb:2.32.1-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4 AS quickstart
 
 # Node 24 from the same Alpine release `quickstart-deps` uses (3.23). `--upgrade` with
 # sqlite-libs because Alpine's node links SQLite's session extension, which the
