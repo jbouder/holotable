@@ -49,8 +49,7 @@ export function prometheusFormStateFromConfig(
 export type FieldErrors = Record<string, string>;
 
 export type PrometheusFormResult =
-  | { ok: true; config: PrometheusConfig }
-  | { ok: false; errors: FieldErrors };
+  { ok: true; config: PrometheusConfig } | { ok: false; errors: FieldErrors };
 
 export { needsSecretRef };
 
@@ -94,8 +93,7 @@ export function prometheusConfigText(state: PrometheusFormState): string {
 }
 
 export type PrometheusConfigTextResult =
-  | { ok: true; state: PrometheusFormState }
-  | { ok: false; error: string };
+  { ok: true; state: PrometheusFormState } | { ok: false; error: string };
 
 export function prometheusFormStateFromConfigText(
   text: string,

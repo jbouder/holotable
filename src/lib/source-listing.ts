@@ -20,10 +20,7 @@ export type { DuckDbListing, LokiListing, PrometheusListing, TimescaleDbListing 
  * by default. Each kind declares its own listing, beside its config.
  */
 export type SourceListing =
-  | TimescaleDbListing
-  | PrometheusListing
-  | LokiListing
-  | DuckDbListing;
+  TimescaleDbListing | PrometheusListing | LokiListing | DuckDbListing;
 
 /** What every kind's listing carries. */
 export interface ListingBase {

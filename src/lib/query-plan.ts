@@ -343,8 +343,7 @@ function instant(value: unknown): string {
 }
 
 export type PlanOutcome =
-  | { ok: true; plan: AnyPlanView }
-  | { ok: false; error: ApiError };
+  { ok: true; plan: AnyPlanView } | { ok: false; error: ApiError };
 
 /**
  * Ask the server what it would run. Nothing executes and nothing connects to

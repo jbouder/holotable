@@ -77,12 +77,10 @@ export interface AllowlistState {
 export type FieldErrors = Record<string, string>;
 
 export type FormResult =
-  | { ok: true; config: TimescaleDbConfig }
-  | { ok: false; errors: FieldErrors };
+  { ok: true; config: TimescaleDbConfig } | { ok: false; errors: FieldErrors };
 
 export type ConnectionResult =
-  | { ok: true; connection: SourceConnection }
-  | { ok: false; errors: FieldErrors };
+  { ok: true; connection: SourceConnection } | { ok: false; errors: FieldErrors };
 
 /**
  * The connection half on its own — what discovery needs, and all it needs.
@@ -274,8 +272,7 @@ export function configTextFromFormState(state: SourceFormState): string {
 }
 
 export type ConfigTextResult =
-  | { ok: true; state: SourceFormState }
-  | { ok: false; error: string };
+  { ok: true; state: SourceFormState } | { ok: false; error: string };
 
 /** Parse the Advanced view back into form state. */
 export function formStateFromConfigText(text: string): ConfigTextResult {
@@ -486,8 +483,7 @@ function pruneTable(table: CatalogTable): CatalogTable {
 }
 
 export type DiscoverOutcome =
-  | { ok: true; tables: CatalogTable[] }
-  | { ok: false; error: ApiError };
+  { ok: true; tables: CatalogTable[] } | { ok: false; error: ApiError };
 
 /**
  * Ask the server which tables the source's read-only user can see.

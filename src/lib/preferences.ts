@@ -236,8 +236,7 @@ function withExploreAliases(record: Record<string, unknown>): Record<string, unk
 export type PreferencesPatch = Partial<Preferences>;
 
 export type PatchResult =
-  | { ok: true; patch: PreferencesPatch }
-  | { ok: false; field: string; message: string };
+  { ok: true; patch: PreferencesPatch } | { ok: false; field: string; message: string };
 
 /**
  * Validate a PATCH body: an object of known keys, each valid. Unlike

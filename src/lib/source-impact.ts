@@ -100,8 +100,7 @@ function plural(n: number, noun: string): string {
 }
 
 export type SourceImpactOutcome =
-  | { ok: true; impact: SourceImpact }
-  | { ok: false; error: ApiError };
+  { ok: true; impact: SourceImpact } | { ok: false; error: ApiError };
 
 export async function fetchSourceImpact(
   sourceId: string,

@@ -91,8 +91,7 @@ export async function verifyMcpToken(
 export type McpRefusal = "missing" | "invalid";
 
 export type McpAuthResult =
-  | { ok: true; identity: Identity }
-  | { ok: false; reason: McpRefusal };
+  { ok: true; identity: Identity } | { ok: false; reason: McpRefusal };
 
 export interface McpAuthDeps {
   /** The realm's signing keys, or null when `OIDC_JWKS_URL` is not set. */

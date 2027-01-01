@@ -44,8 +44,7 @@ export function duckdbFormStateFromConfig(config: DuckDbConfig): DuckDbFormState
 }
 
 export type DuckDbFormResult =
-  | { ok: true; config: DuckDbConfig }
-  | { ok: false; errors: FieldErrors };
+  { ok: true; config: DuckDbConfig } | { ok: false; errors: FieldErrors };
 
 /**
  * The path's error, if any, by the config's own lexical rule: what discovery
@@ -105,8 +104,7 @@ export interface DuckDbPathOption {
 }
 
 export type DuckDbPathsOutcome =
-  | { ok: true; paths: DuckDbPathOption[] }
-  | { ok: false; error: string };
+  { ok: true; paths: DuckDbPathOption[] } | { ok: false; error: string };
 
 /** The path picker's menu, trusted no further than its shape. */
 export async function listDuckDbPaths(

@@ -76,8 +76,7 @@ export type SecretRefGrants = ReadonlyMap<
 >;
 
 export type SecretRefGrantsParse =
-  | { ok: true; grants: SecretRefGrants }
-  | { ok: false; error: string };
+  { ok: true; grants: SecretRefGrants } | { ok: false; error: string };
 
 /** A workspace id as the grammar can carry it: no separator, no whitespace. */
 const GRANT_WORKSPACE = /^[^\s:,;*]+$/;
@@ -223,8 +222,7 @@ export function readinessIn(
 }
 
 export type GrantedSecretRefsOutcome =
-  | { ok: true; refs: GrantedSecretRef[] }
-  | { ok: false; error: ApiError };
+  { ok: true; refs: GrantedSecretRef[] } | { ok: false; error: ApiError };
 
 /**
  * Ask the server which refs this workspace may use.
