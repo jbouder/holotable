@@ -21,7 +21,7 @@
 # The base is pinned by digest so every stage builds from the same bytes on
 # every machine; Dependabot keeps the digests current (#37). The Debian stages
 # derive from `base`; the quick-start stages name their own two Alpine bases.
-FROM node:24-bookworm-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c AS base
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # The unprivileged user the Debian targets run as.
@@ -99,7 +99,7 @@ CMD ["node", "node_modules/.bin/tsx", "scripts/migrate.ts"]
 # server does not use (sharp and `@img/*`, #498), and the glibc DuckDB
 # bindings, which npm installs beside the musl ones because their packages
 # declare no `libc` and which the binding's loader never picks on musl.
-FROM node:24-alpine3.23@sha256:9b69af715c7f9d038150b54ccccbaeffa9064bbc93e2904c29591ca097316af1 AS quickstart-deps
+FROM node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS quickstart-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev \
@@ -107,9 +107,9 @@ RUN npm ci --omit=dev \
     node_modules/@duckdb/node-bindings-linux-x64 \
     node_modules/@duckdb/node-bindings-linux-arm64
 
-FROM timescale/timescaledb:2.32.1-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4 AS quickstart
+FROM timescale/timescaledb:2.32.3-pg16@sha256:753531ae62fe50d3c9c0820b495521fac46652da6b6f21de634ab081114a8f7b AS quickstart
 
-# Node 24 from the same Alpine release `quickstart-deps` uses (3.23). `--upgrade` with
+# Node 24 from the same Alpine release `quickstart-deps` uses (3.24). `--upgrade` with
 # sqlite-libs because Alpine's node links SQLite's session extension, which the
 # older sqlite-libs already in the base image lacks ("Error relocating
 # /usr/bin/node: sqlite3session_*"). Then the unprivileged user every Node
