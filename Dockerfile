@@ -99,7 +99,7 @@ CMD ["node", "node_modules/.bin/tsx", "scripts/migrate.ts"]
 # server does not use (sharp and `@img/*`, #498), and the glibc DuckDB
 # bindings, which npm installs beside the musl ones because their packages
 # declare no `libc` and which the binding's loader never picks on musl.
-FROM node:24-alpine3.23@sha256:5628fc5dfc8988bba1d56977ef27a39c4d42e3f33f6cf59c207e19e1379c8b35 AS quickstart-deps
+FROM node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS quickstart-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev \
@@ -109,7 +109,7 @@ RUN npm ci --omit=dev \
 
 FROM timescale/timescaledb:2.32.3-pg16@sha256:753531ae62fe50d3c9c0820b495521fac46652da6b6f21de634ab081114a8f7b AS quickstart
 
-# Node 24 from the same Alpine release `quickstart-deps` uses (3.23). `--upgrade` with
+# Node 24 from the same Alpine release `quickstart-deps` uses (3.24). `--upgrade` with
 # sqlite-libs because Alpine's node links SQLite's session extension, which the
 # older sqlite-libs already in the base image lacks ("Error relocating
 # /usr/bin/node: sqlite3session_*"). Then the unprivileged user every Node
