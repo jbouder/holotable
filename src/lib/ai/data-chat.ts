@@ -103,8 +103,7 @@ export type ChatQueryArgs = {
 };
 
 export type ChatQueryPlan =
-  | { ok: true; source: SourceRecord; plan: SourcePlan }
-  | { ok: false; error: string };
+  { ok: true; source: SourceRecord; plan: SourcePlan } | { ok: false; error: string };
 
 /**
  * What one turn runs against: the sources the caller resolved and

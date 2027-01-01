@@ -48,8 +48,7 @@ export interface UploadRequest {
  * server path.
  */
 export type UploadReply =
-  | ({ ok: true } & UploadResult)
-  | { ok: false; error: string; file?: string };
+  ({ ok: true } & UploadResult) | { ok: false; error: string; file?: string };
 
 /** A guard's verdict, in the shape `validateSql` has always returned. */
 export interface QueryCheck {

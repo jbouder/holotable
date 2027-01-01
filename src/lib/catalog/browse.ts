@@ -172,8 +172,7 @@ export function setColumnExposure(
 // --- Fetch helpers ---------------------------------------------------------------
 
 export type CatalogViewResult =
-  | { ok: true; view: CatalogView }
-  | { ok: false; error: ApiError };
+  { ok: true; view: CatalogView } | { ok: false; error: ApiError };
 
 function catalogUrl(sourceId: string): string {
   return `/api/sources/${encodeURIComponent(sourceId)}/catalog`;
@@ -185,8 +184,7 @@ async function viewFrom(res: Response): Promise<CatalogViewResult> {
 }
 
 export type AnyCatalogViewResult =
-  | { ok: true; view: AnyCatalogView }
-  | { ok: false; error: ApiError };
+  { ok: true; view: AnyCatalogView } | { ok: false; error: ApiError };
 
 /** A source's catalog as this caller may see it: tables for SQL, metrics for PromQL, labels for LogQL. */
 export async function fetchCatalogView(sourceId: string): Promise<AnyCatalogViewResult> {
@@ -273,8 +271,7 @@ export function describeHideImpact(impact: ColumnImpact): string | null {
 }
 
 export type ColumnImpactResult =
-  | { ok: true; impact: ColumnImpact }
-  | { ok: false; error: ApiError };
+  { ok: true; impact: ColumnImpact } | { ok: false; error: ApiError };
 
 export async function fetchHideImpact(
   sourceId: string,

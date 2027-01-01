@@ -61,8 +61,7 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 
 /** A token's value as numbers, so it can be written back without its text. */
 type Color =
-  | { kind: "oklch"; l: number; c: number; h: number }
-  | { kind: "hex"; hex: string };
+  { kind: "oklch"; l: number; c: number; h: number } | { kind: "hex"; hex: string };
 
 const ColorValue = z.string().transform((value, ctx): Color => {
   const v = value.trim();

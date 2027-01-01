@@ -173,8 +173,7 @@ export async function modelToTest(
 
 /** What "List models" answers (#443): the vendor's ids, or why not, in words safe to show. */
 export type DiscoverResult =
-  | { ok: true; models: DiscoveredModel[] }
-  | { ok: false; message: string };
+  { ok: true; models: DiscoveredModel[] } | { ok: false; message: string };
 
 /**
  * The models a configuration's vendor offers, for "List models": the form's

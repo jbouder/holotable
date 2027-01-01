@@ -226,8 +226,7 @@ export function readExportFile(
 }
 
 export type ImportOutcome =
-  | { ok: true; dashboardId: string }
-  | { ok: false; error: ApiError };
+  { ok: true; dashboardId: string } | { ok: false; error: ApiError };
 
 /**
  * Create a dashboard from an export file.

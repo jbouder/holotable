@@ -224,8 +224,7 @@ export interface SelectAnalysis {
 }
 
 export type AnalyzeResult =
-  | { ok: true; analysis: SelectAnalysis }
-  | { ok: false; error: string };
+  { ok: true; analysis: SelectAnalysis } | { ok: false; error: string };
 
 type Scope = ReadonlySet<string>;
 

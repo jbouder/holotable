@@ -67,9 +67,7 @@ export function sealCredentials(
 }
 
 type OpenedCredentials =
-  | { state: "none" }
-  | { state: "ok"; credentials: Credentials }
-  | { state: "unreadable" };
+  { state: "none" } | { state: "ok"; credentials: Credentials } | { state: "unreadable" };
 
 /**
  * A plaintext as credentials: a JSON object of string values is the

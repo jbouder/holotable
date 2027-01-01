@@ -65,13 +65,7 @@ export type SqlRejectionReason =
 
 /** Why the PromQL guard refused an expression (#384). A fixed enum, safe as a label. */
 export type PromqlRejectionReason =
-  | "empty"
-  | "structure"
-  | "function"
-  | "time"
-  | "catalog"
-  | "bounds"
-  | "variable";
+  "empty" | "structure" | "function" | "time" | "catalog" | "bounds" | "variable";
 
 /**
  * Why the LogQL guard refused an expression (#561). A fixed enum, safe as a

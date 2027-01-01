@@ -17,8 +17,7 @@ import type { PromqlNode } from "@/lib/promql/parse";
 export type LogqlNode = PromqlNode;
 
 export type ParseOutcome =
-  | { ok: true; root: LogqlNode }
-  | { ok: false; error: string; at: number };
+  { ok: true; root: LogqlNode } | { ok: false; error: string; at: number };
 
 /** The name an error node gets here, whatever lezer calls it. */
 export const ERROR = "⚠";

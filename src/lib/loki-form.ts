@@ -52,8 +52,7 @@ export function lokiFormStateFromConfig(cfg: LokiConfig): LokiFormState {
 export type FieldErrors = Record<string, string>;
 
 export type LokiFormResult =
-  | { ok: true; config: LokiConfig }
-  | { ok: false; errors: FieldErrors };
+  { ok: true; config: LokiConfig } | { ok: false; errors: FieldErrors };
 
 function draft(state: LokiFormState): Record<string, unknown> {
   const label = state.rowFilterLabel.trim();
@@ -93,8 +92,7 @@ export function lokiConfigText(state: LokiFormState): string {
 }
 
 export type LokiConfigTextResult =
-  | { ok: true; state: LokiFormState }
-  | { ok: false; error: string };
+  { ok: true; state: LokiFormState } | { ok: false; error: string };
 
 export function lokiFormStateFromConfigText(text: string): LokiConfigTextResult {
   let value: unknown;

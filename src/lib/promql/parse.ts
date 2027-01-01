@@ -21,8 +21,7 @@ export interface PromqlNode {
 }
 
 export type ParseOutcome =
-  | { ok: true; root: PromqlNode }
-  | { ok: false; error: string; at: number };
+  { ok: true; root: PromqlNode } | { ok: false; error: string; at: number };
 
 /**
  * Parse one expression. A tree with an error node anywhere is refused with

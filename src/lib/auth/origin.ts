@@ -53,8 +53,7 @@ export function publicOrigin(headers: Headers, fallback: URL): string {
 }
 
 export type OriginVerdict =
-  | { ok: true }
-  | { ok: false; reason: "cross-site" | "foreign-origin" | "opaque-origin" };
+  { ok: true } | { ok: false; reason: "cross-site" | "foreign-origin" | "opaque-origin" };
 
 /**
  * Whether a request may proceed. `allowed` is `ALLOWED_ORIGINS`: exact

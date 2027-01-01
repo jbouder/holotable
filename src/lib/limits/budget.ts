@@ -16,12 +16,7 @@ import type { LanguageModelUsage } from "ai";
 
 /** Which LLM-backed route produced the usage. A fixed set, safe as a label. */
 export type LlmRoute =
-  | "generate"
-  | "source-draft"
-  | "chat"
-  | "model-test"
-  | "model-discover"
-  | "model-detect";
+  "generate" | "source-draft" | "chat" | "model-test" | "model-discover" | "model-detect";
 
 export interface UsageDelta {
   workspaceId: string;
