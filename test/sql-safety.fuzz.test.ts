@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { parse, scan } from "libpg-query";
 import { allowedTables, sqlCatalog, TimescaleDbConfig } from "@/lib/registry";
 import { sqlHints } from "@/lib/sql/hints";
@@ -75,19 +75,29 @@ const source = TimescaleDbConfig.parse({
 });
 const allow = allowedTables(source);
 
-function run<T>(prop: fc.IAsyncPropertyWithHooks<T>, numRuns = RUNS): Promise<void> {
-  return fc.assert(prop, {
-    numRuns,
-    seed: SEED,
-    path: PATH,
-    endOnFailure: PATH !== undefined,
-    asyncReporter: async (out) => {
-      if (!out.failed) return;
-      throw new Error(
-        `${fc.defaultReportMessage(out)}\n\nReplay just this case with:\n  FUZZ_SEED=${out.seed} FUZZ_PATH="${out.counterexamplePath}" npm run test:fuzz\n`,
-      );
-    },
-  });
+async function run<T>(prop: fc.Property<T>, numRuns = RUNS): Promise<void> {
+  let details: fc.RunDetails<T> | undefined;
+  try {
+    await fc.assert(prop, {
+      numRuns,
+      seed: SEED,
+      path: PATH,
+      endOnFailure: PATH !== undefined,
+      plugins: [
+        () => ({
+          onAllRunsComplete: (out) => {
+            details = out;
+          },
+        }),
+      ],
+    });
+  } catch (error) {
+    if (!details?.failed) throw error;
+    throw new Error(
+      `${error instanceof Error ? error.message : String(error)}\n\nReplay just this case with:\n  FUZZ_SEED=${details.seed} FUZZ_PATH="${details.counterexamplePath}" npm run test:fuzz\n`,
+      { cause: error },
+    );
+  }
 }
 
 // --- Fragments -------------------------------------------------------------------
