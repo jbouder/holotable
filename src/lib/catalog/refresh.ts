@@ -362,8 +362,7 @@ export interface RefreshPreview {
 }
 
 export type PreviewResult =
-  | { ok: true; preview: RefreshPreview }
-  | { ok: false; error: ApiError };
+  { ok: true; preview: RefreshPreview } | { ok: false; error: ApiError };
 
 export type ApplyResult =
   | { ok: true; diff: AnyCatalogDiff; catalogHealth: CatalogHealth }

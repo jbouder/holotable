@@ -13,8 +13,7 @@ import { query } from "@/lib/db/pg";
 
 /** Whose a model is. */
 export type ModelOwner =
-  | { scope: "workspace"; workspaceId: string }
-  | { scope: "personal"; sub: string };
+  { scope: "workspace"; workspaceId: string } | { scope: "personal"; sub: string };
 
 export interface StoredModel {
   id: string;

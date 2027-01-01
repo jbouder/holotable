@@ -14,11 +14,7 @@ import { formatClock, LOCAL_TIME_DISPLAY, type TimeDisplay } from "@/lib/time-di
  */
 
 export type ConnectionState =
-  | "connecting"
-  | "live"
-  | "reconnecting"
-  | "paused"
-  | "failed";
+  "connecting" | "live" | "reconnecting" | "paused" | "failed";
 
 export interface ConnectionStatus {
   state: ConnectionState;

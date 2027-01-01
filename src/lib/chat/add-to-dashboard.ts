@@ -52,8 +52,7 @@ export interface DashboardOption {
 }
 
 export type SaveOutcome =
-  | { ok: true; dashboardId: string; panelId: string }
-  | { ok: false; error: ApiError };
+  { ok: true; dashboardId: string; panelId: string } | { ok: false; error: ApiError };
 
 /**
  * Dashboards in `workspaceId` the caller may edit. The filtering is the

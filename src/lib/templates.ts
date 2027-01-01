@@ -275,8 +275,7 @@ export function summarizeTemplate(body: TemplateBody): string {
 /* -------------------------------------------------------------------------- */
 
 export type TemplateListOutcome =
-  | { ok: true; templates: Template[] }
-  | { ok: false; error: ApiError };
+  { ok: true; templates: Template[] } | { ok: false; error: ApiError };
 
 /**
  * The templates available in a workspace.
@@ -303,8 +302,7 @@ export async function fetchTemplates(input: {
 }
 
 export type TemplateSaveOutcome =
-  | { ok: true; template: Template }
-  | { ok: false; error: ApiError };
+  { ok: true; template: Template } | { ok: false; error: ApiError };
 
 export async function saveTemplate(input: TemplateCreate): Promise<TemplateSaveOutcome> {
   try {

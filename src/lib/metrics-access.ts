@@ -34,8 +34,7 @@ import type { Environment } from "@/lib/config";
  */
 
 export type MetricsAccess =
-  | { allowed: true }
-  | { allowed: false; status: 404 | 401 | 403; message: string };
+  { allowed: true } | { allowed: false; status: 404 | 401 | 403; message: string };
 
 const DISABLED: MetricsAccess = {
   allowed: false,

@@ -101,10 +101,7 @@ export function panelStarter(
 
 /** The catalog of a source of any kind, as the editor holds it. */
 export type StarterCatalog =
-  | Pick<SourceCatalog, "tables">
-  | PrometheusCatalog
-  | LokiCatalog
-  | null;
+  Pick<SourceCatalog, "tables"> | PrometheusCatalog | LokiCatalog | null;
 
 function isPrometheusCatalog(catalog: StarterCatalog): catalog is PrometheusCatalog {
   return catalog !== null && "metrics" in catalog;
