@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { parser } from "@prometheus-io/lezer-promql";
 import { buildPromqlPlan } from "@/lib/promql/plan";
 import { type PromqlLimits, validatePromql } from "@/lib/promql/safety";
@@ -394,8 +394,8 @@ function oracleProblems(src: string): string[] {
   return problems;
 }
 
-function run<T>(prop: fc.IPropertyWithHooks<T>): void {
-  fc.assert(prop, { numRuns: RUNS, seed: SEED, verbose: 1 });
+function run<T>(prop: fc.Property<T>): Promise<void> {
+  return fc.assert(prop, { numRuns: RUNS, seed: SEED, verbose: 1 });
 }
 
 const check = (src: string) =>
@@ -407,8 +407,8 @@ test("the corpus still has its verdicts", () => {
   }
 });
 
-test("every poisoned expression is refused, and every benign one accepted", () => {
-  run(
+test("every poisoned expression is refused, and every benign one accepted", async () => {
+  await run(
     fc.property(expr, ws, ws, (g, before, after) => {
       const src = `${before}${g.text}${after}`;
       const result = check(src);
@@ -421,8 +421,8 @@ test("every poisoned expression is refused, and every benign one accepted", () =
   );
 });
 
-test("everything accepted satisfies the independent oracle", () => {
-  run(
+test("everything accepted satisfies the independent oracle", async () => {
+  await run(
     fc.property(expr, (g) => {
       if (!check(g.text).ok) return;
       assert.deepEqual(oracleProblems(g.text), [], g.text);
@@ -430,14 +430,14 @@ test("everything accepted satisfies the independent oracle", () => {
   );
 });
 
-test("every accepted plan re-parses, keeps its metrics, and filters every selector once", () => {
+test("every accepted plan re-parses, keeps its metrics, and filters every selector once", async () => {
   const to = new Date("2026-10-09T12:00:00Z");
   const from = new Date(to.getTime() - 3_600_000);
   const metricsOf = (src: string) =>
     walk(src)
       .filter((n) => n.name === "Identifier" && n.parent === "VectorSelector")
       .map((n) => n.text);
-  run(
+  await run(
     fc.property(
       expr,
       fc.string({ maxLength: 12 }),
@@ -474,8 +474,8 @@ test("every accepted plan re-parses, keeps its metrics, and filters every select
   );
 });
 
-test("the guard never throws, on any string", () => {
-  run(
+test("the guard never throws, on any string", async () => {
+  await run(
     fc.property(fc.string({ maxLength: 200 }), (s) => {
       assert.equal(typeof check(s).ok, "boolean");
     }),
@@ -504,7 +504,7 @@ test("the guard never throws, on any string", () => {
     "by",
     "rate",
   ];
-  run(
+  await run(
     fc.property(fc.array(fc.constantFrom(...pieces), { maxLength: 30 }), (parts) => {
       assert.equal(typeof check(parts.join("")).ok, "boolean");
     }),
